@@ -39,6 +39,12 @@ jobs:
           echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/27.2.12479018" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_ROOT=$ANDROID_SDK_ROOT/ndk/27.2.12479018" >> "$GITHUB_ENV"
 
+      - name: Install cargo-apk
+        run: cargo install cargo-apk --version 0.10.0 --locked
+
+      - name: Validate Rust application for Android
+        run: cargo apk check --target aarch64-linux-android
+
       - name: Configure persistent release signing
         env:
           ANDROID_RELEASE_KEYSTORE_BASE64: \${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
@@ -53,9 +59,6 @@ jobs:
           test -s "$KEYSTORE"
           echo "CARGO_APK_RELEASE_KEYSTORE=$KEYSTORE" >> "$GITHUB_ENV"
           echo "CARGO_APK_RELEASE_KEYSTORE_PASSWORD=$ANDROID_RELEASE_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
-
-      - name: Install cargo-apk
-        run: cargo install cargo-apk --version 0.10.0 --locked
 
       - name: Build optimized Android release APK
         run: cargo apk build --release --target aarch64-linux-android
