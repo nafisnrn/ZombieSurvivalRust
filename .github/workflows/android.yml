@@ -22,6 +22,9 @@ jobs:
         with:
           packages: platform-tools
 
+      - name: Install Android SDK Platform 33
+        run: sdkmanager "platforms;android-33"
+
       - name: Install Android NDK
         run: sdkmanager "ndk;27.2.12479018"
 
